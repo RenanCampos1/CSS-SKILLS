@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Showcase de Habilidades CSS — Portfólio</title>
+  <meta name="description" content="Portfólio de CSS moderno: grid, flex, animações, efeitos visuais avançados e interações com mouse." />
+
+  <style>
+    :root{
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #9aa4b2;
+      --accent: #7c5cff;
+      --accent-2: #00d4ff;
+      --glass: rgba(255,255,255,0.06);
+      --radius: 14px;
+      --gap: 1.25rem;
+      --max-width: 1100px;
+      --ff: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+
+    :root[data-theme='light']{
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --muted: #596875;
+      --accent: #6c5ce7;
+      --accent-2: #0ea5e9;
+      --glass: rgba(10,10,10,0.04);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--ff);
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,92,255,0.08), transparent 8%),
+                  linear-gradient(180deg, var(--bg), #06070a 120%);
+      color: #e6eef6;
+      padding:3rem 1rem;
+      display:flex;
+      justify-content:center;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:var(--max-width);
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:var(--gap);
+    }
+
+    header{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;}
+    .logo{display:flex;gap:.75rem;align-items:center}
+    .logo .mark{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:white;font-weight:700}
+    h1{margin:0;font-size:1.15rem}
+    p.lead{margin:0;color:var(--muted)}
+
+    nav{margin-top:1rem;display:flex;gap:1rem;}
+    nav button{cursor:pointer;padding:.5rem 1rem;border-radius:8px;border:none;background:var(--glass);color:inherit;transition:.2s}
+    nav button.active{background:var(--accent);color:white}
+
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:var(--radius);padding:1rem;box-shadow:0 6px 20px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03);transition:transform 0.2s ease}
+    .card:hover{transform:translateY(-4px)}
+    .title{font-weight:600;margin-bottom:.4rem}
+    .muted{color:var(--muted);font-size:.9rem}
+    .btn{padding:.7rem 1rem;border-radius:10px;font-weight:700;border:none;cursor:pointer;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;transition:.25s;box-shadow:0 8px 30px rgba(92,72,200,0.22)}
+    .btn:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(92,72,200,0.25)}
+
+    /* ===== Efeitos Visuais Avançados ===== */
+    .gradient-anim{width:100%;height:120px;border-radius:12px;background: linear-gradient(270deg, var(--accent), var(--accent-2), #ff0080);background-size: 600% 600%;animation: gradientShift 8s ease infinite;}
+    @keyframes gradientShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+    .clip-demo{width:120px;height:120px;background:linear-gradient(135deg,var(--accent),var(--accent-2));clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);display:grid;place-items:center;color:white;font-weight:700;}
+    .loader{width:50px;height:50px;border:4px solid rgba(255,255,255,0.2);border-top-color:var(--accent);border-radius:50%;animation:spin 1s linear infinite;margin:auto;}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .pie{width:100px;height:100px;border-radius:50%;background:conic-gradient(var(--accent) 0 40%, var(--accent-2) 40% 70%, #333 70% 100%);margin:auto;}
+
+    /* ===== Interações Mouse ===== */
+    .tilt-card{width:120px;height:120px;background:var(--accent);border-radius:12px;color:white;display:grid;place-items:center;font-weight:700;transition:transform 0.2s ease;}
+    .follow-box{width:50px;height:50px;background:var(--accent-2);border-radius:50%;position:absolute;pointer-events:none;}
+    .parallax-bg{width:100%;height:200px;background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:12px;margin-top:1rem;transition:transform 0.1s ease;}
+
+    @media(max-width:980px){.wrap{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+    .section{display:none;}.section.active{display:block;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div class="mark">CSS</div>
+        <div>
+          <h1>Portfólio CSS</h1>
+          <p class="lead">Demonstrações práticas: grid, flex, animações, efeitos visuais avançados e interações com mouse.</p>
+          <nav>
+            <button class="tab-btn active" data-target="basics">Básico</button>
+            <button class="tab-btn" data-target="advanced">Efeitos Avançados</button>
+            <button class="tab-btn" data-target="mouse">Interação com Mouse</button>
+          </nav>
+        </div>
+      </div>
+      <button class="btn" id="toggleTheme">Trocar Tema</button>
+    </header>
+
+    <main>
+      <section id="basics" class="section active">
+        <div class="grid">
+          <article class="card">
+            <div class="title">Flexbox Playground</div>
+            <div class="muted">Alinhamento e espaçamento</div>
+            <div style="margin-top:.5rem;display:flex;gap:.6rem;flex-wrap:wrap">
+              <div style="background:var(--glass);padding:.45rem .7rem;border-radius:999px;font-weight:600">Flex 1</div>
+              <div style="background:var(--glass);padding:.45rem .7rem;border-radius:999px;font-weight:600">Flex 2</div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="title">Grid Layout</div>
+            <div class="muted">Layout responsivo com 3 colunas</div>
+            <div style="margin-top:.7rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem">
+              <div style="background:var(--glass);padding:.6rem;border-radius:10px;text-align:center">1</div>
+              <div style="background:var(--glass);padding:.6rem;border-radius:10px;text-align:center">2</div>
+              <div style="background:var(--glass);padding:.6rem;border-radius:10px;text-align:center">3</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="advanced" class="section">
+        <div class="grid">
+          <article class="card">
+            <div class="title">Gradiente Animado</div>
+            <div class="muted">Background com animação contínua</div>
+            <div class="gradient-anim" style="margin-top:.8rem"></div>
+          </article>
+          <article class="card">
+            <div class="title">Clip-path Criativo</div>
+            <div class="muted">Formas geométricas sem imagens</div>
+            <div class="clip-demo">★</div>
+          </article>
+          <article class="card">
+            <div class="title">Loader em CSS Puro</div>
+            <div class="muted">Animação com border e keyframes</div>
+            <div style="margin-top:1rem;text-align:center">
+              <div class="loader"></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="title">Gráfico com Conic-gradient</div>
+            <div class="muted">Pizza de 3 cores em CSS puro</div>
+            <div style="margin-top:1rem;text-align:center">
+              <div class="pie"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="mouse" class="section">
+        <div class="grid">
+          <article class="card tilt-card">Inclinação com Mouse</article>
+          <article class="card">
+            <div class="title">Parallax Background</div>
+            <div class="muted">Fundo que se move com o mouse</div>
+            <div class="parallax-bg"></div>
+          </article>
+          <article class="card">
+            <div class="title">Elemento Seguindo Mouse</div>
+            <div class="muted">Pequeno círculo segue cursor</div>
+          </article>
+        </div>
+        <div class="follow-box"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const btn = document.getElementById('toggleTheme');
+    btn.addEventListener('click', ()=>{
+      const root = document.documentElement;
+      const current = root.getAttribute('data-theme');
+      root.setAttribute('data-theme', current === 'light' ? '' : 'light');
+    });
+
+    const tabs = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.section');
+    tabs.forEach(tab=>{
+      tab.addEventListener('click',()=>{
+        tabs.forEach(t=>t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = tab.dataset.target;
+        sections.forEach(sec=>sec.classList.remove('active'));
+        document.getElementById(target).classList.add('active');
+      });
+    });
+
+    // ===== Interações Mouse =====
+    const tiltCard = document.querySelector('.tilt-card');
+    document.addEventListener('mousemove', e => {
+      const x = (e.clientX / window.innerWidth - 0.5) * 30;
+      const y = (e.clientY / window.innerHeight - 0.5) * 30;
+      if(tiltCard){ tiltCard.style.transform = `rotateY(${x}deg) rotateX(${-y}deg)`; }
+
+      const parallax = document.querySelector('.parallax-bg');
+      if(parallax){ parallax.style.transform = `translate(${x/2}px, ${y/2}px)`; }
+
+      const follow = document.querySelector('.follow-box');
+      if(follow){ follow.style.left = e.clientX+'px'; follow.style.top = e.clientY+'px'; }
+    });
+  </script>
+</body>
+</html>
